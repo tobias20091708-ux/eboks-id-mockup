@@ -43,7 +43,12 @@ export default function EBoksApp() {
   const [openId, setOpenId] = useState(null);
   const [walletKind, setWalletKind] = useState('id');
   const [qrTick, setQrTick] = useState(0);
+const [showDemoIntro, setShowDemoIntro] = useState(true);
 
+useEffect(() => {
+  const timer = setTimeout(() => setShowDemoIntro(false), 10000);
+  return () => clearTimeout(timer);
+}, []);
   useEffect(() => {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/service-worker.js').catch(() => {});
@@ -82,7 +87,24 @@ export default function EBoksApp() {
     <div className={'app' + (sheetOpen ? ' sheet-open' : '')}>
       {/* Diskret mockup-mærke i hjørnet (telefonens egen statusbar bruges) */}
       <div className="mockup-badge" title="Mockup · skoleprojekt">MOCKUP</div>
-
+{showDemoIntro && (
+  <div style={{
+    position: 'fixed',
+    inset: 0,
+    zIndex: 9999,
+    display: 'grid',
+    placeItems: 'center',
+    background: '#111',
+    color: 'white',
+    textAlign: 'center',
+    padding: 24
+  }}>
+    <div>
+      <h1>DEMO · MOCKUP</h1>
+      <p>Uofficiel demonstration – ikke et gyldigt ID</p>
+    </div>
+  </div>
+)}
       {stage === 'welcome' && <Welcome onLogin={login} />}
       {stage === 'auth' && <div className="authblack" aria-label="Face ID" />}
 
