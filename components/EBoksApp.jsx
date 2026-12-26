@@ -79,14 +79,12 @@ export default function EBoksApp() {
   const isAge = walletKind === 'age';
 
   return (
-    <div className={'app' + (sheetOpen ? ' sheet-open' : '')}>
-      {/* Diskret mockup-mærke i hjørnet (telefonens egen statusbar bruges) */}
-      <div className="mockup-badge" title="Mockup · skoleprojekt">MOCKUP</div>
+    <div>
+    {stage === 'welcome' && <Welcome onLogin={login} />}
+    {stage === 'auth' && <div className="authblack" aria-label="Face ID" />}
 
-      {stage === 'welcome' && <Welcome onLogin={login} />}
-      {stage === 'auth' && <div className="authblack" aria-label="Face ID" />}
-
-      <div className="viewport">
+    <div className="viewport">
+      
         {/* HJEM */}
         <section className={'screen' + (screen === 'home' ? ' is-active' : '')}>
           <header className="nav">
@@ -302,6 +300,6 @@ export default function EBoksApp() {
           </button>
         ))}
       </nav>
-    </div>
+        </div>
   );
 }
